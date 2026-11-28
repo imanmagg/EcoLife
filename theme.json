@@ -1,0 +1,203 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "45rem",
+			"wideSize": "75rem"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": false,
+			"customGradient": false,
+			"customDuotone": false,
+			"palette": [
+				{ "slug": "fond", "name": "Fond de page", "color": "#F6F8F5" },
+				{ "slug": "surface", "name": "Surface (cartes, en-tête)", "color": "#FFFFFF" },
+				{ "slug": "texte", "name": "Texte", "color": "#123B2C" },
+				{ "slug": "texte-discret", "name": "Texte discret", "color": "#4A6358" },
+				{ "slug": "principale", "name": "Principale (actions)", "color": "#FF7A45" },
+				{ "slug": "succes", "name": "Succès", "color": "#178048" },
+				{ "slug": "principale-douce", "name": "Principale douce (fonds d'accent)", "color": "#FFE9DF" },
+				{ "slug": "succes-douce", "name": "Succès douce (fonds de réussite)", "color": "#E6F4EB" },
+				{ "slug": "bordure", "name": "Bordure", "color": "#E4E8E3" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"customFontSize": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "titres",
+					"name": "Titres (Poppins)",
+					"fontFamily": "Poppins, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/poppins-700.woff" ]
+						}
+					]
+				},
+				{
+					"slug": "texte",
+					"name": "Texte (Inter)",
+					"fontFamily": "Inter, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontWeight": "400 600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/inter-variable.woff" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "legende", "name": "Légende", "size": "0.75rem", "fluid": false },
+				{ "slug": "texte", "name": "Texte", "size": "1rem", "fluid": false },
+				{ "slug": "titre-secondaire", "name": "Titre secondaire", "size": "1.25rem", "fluid": { "min": "1.25rem", "max": "1.5rem" } },
+				{ "slug": "titre-principal", "name": "Titre principal", "size": "1.75rem", "fluid": { "min": "1.75rem", "max": "2.75rem" } },
+				{ "slug": "chiffre-cle", "name": "Chiffre clé", "size": "2rem", "fluid": { "min": "2rem", "max": "3rem" } }
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [ "px", "rem", "%", "vw" ],
+			"spacingSizes": [
+				{ "slug": "xs", "name": "XS", "size": "0.25rem" },
+				{ "slug": "s", "name": "S", "size": "0.5rem" },
+				{ "slug": "m", "name": "M", "size": "1rem" },
+				{ "slug": "l", "name": "L", "size": "1.5rem" },
+				{ "slug": "xl", "name": "XL", "size": "2rem" },
+				{ "slug": "xxl", "name": "XXL", "size": "3rem" }
+			]
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{ "slug": "survol", "name": "Ombre au survol", "shadow": "0 0.5rem 1.5rem rgb(18 59 44 / 0.12)" }
+			]
+		},
+		"custom": {
+			"rayon": {
+				"s": "0.5rem",
+				"m": "0.75rem",
+				"l": "1.25rem",
+				"rond": "999px"
+			},
+			"bordure": {
+				"fine": "1px",
+				"focus": "3px"
+			},
+			"focus": {
+				"decalage": "3px"
+			},
+			"elevation": {
+				"survol": "-0.25rem"
+			},
+			"transition": {
+				"rapide": "150ms ease-out"
+			},
+			"icone": {
+				"taille": "3rem",
+				"symbole": "1.5rem"
+			},
+			"interligne": {
+				"titres": "1.25",
+				"texte": "1.5"
+			},
+			"graisse": {
+				"normale": "400",
+				"forte": "600",
+				"titres": "700"
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|fond",
+			"text": "var:preset|color|texte"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|texte",
+			"fontSize": "var:preset|font-size|texte",
+			"lineHeight": "var:custom|interligne|texte"
+		},
+		"spacing": {
+			"blockGap": "var:preset|spacing|l",
+			"padding": {
+				"left": "var:preset|spacing|l",
+				"right": "var:preset|spacing|l"
+			}
+		},
+		"elements": {
+			"heading": {
+				"color": { "text": "var:preset|color|texte" },
+				"typography": {
+					"fontFamily": "var:preset|font-family|titres",
+					"fontWeight": "var:custom|graisse|titres",
+					"lineHeight": "var:custom|interligne|titres"
+				}
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|titre-principal" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|titre-secondaire" } },
+			"h3": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|texte",
+					"fontSize": "var:preset|font-size|texte",
+					"fontWeight": "var:custom|graisse|forte"
+				}
+			},
+			"link": {
+				"color": { "text": "var:preset|color|texte" },
+				"typography": { "textDecoration": "underline" },
+				":hover": { "typography": { "textDecoration": "none" } }
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|principale",
+					"text": "var:preset|color|texte"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|titres",
+					"fontSize": "var:preset|font-size|texte",
+					"fontWeight": "var:custom|graisse|titres"
+				},
+				"border": { "radius": "var:custom|rayon|rond" },
+				"spacing": {
+					"padding": {
+						"top": "var:preset|spacing|m",
+						"bottom": "var:preset|spacing|m",
+						"left": "var:preset|spacing|xl",
+						"right": "var:preset|spacing|xl"
+					}
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|texte",
+						"text": "var:preset|color|surface"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var:preset|color|texte",
+						"text": "var:preset|color|surface"
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "En-tête", "area": "header" },
+		{ "name": "footer", "title": "Pied de page", "area": "footer" }
+	]
+}
