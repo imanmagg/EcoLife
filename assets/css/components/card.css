@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Composant : carte défi (.eco-card)
+   --------------------------------------------------------------------------
+   Utilisation dans Gutenberg : un bloc Groupe qui porte la classe « eco-card »
+   (Bloc › Avancé › Classes CSS supplémentaires), placé dans un Groupe en
+   variante « Grille ».
+   Toutes les valeurs viennent de theme.json :
+   --wp--preset--…  = couleurs, tailles, espacements, ombres
+   --wp--custom--…  = rayons, bordures, focus, transitions (settings.custom)
+   Aucune valeur en dur dans ce fichier.
+   ========================================================================== */
+
+.eco-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--s);
+	padding: var(--wp--preset--spacing--m);
+	background-color: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--texte);
+	border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--bordure);
+	border-radius: var(--wp--custom--rayon--l);
+	transition:
+		transform var(--wp--custom--transition--rapide),
+		box-shadow var(--wp--custom--transition--rapide),
+		border-color var(--wp--custom--transition--rapide);
+}
+
+/* Les blocs à l'intérieur de la carte ne gardent pas de marge propre :
+   c'est le « gap » de la carte qui rythme le contenu. */
+.eco-card > * {
+	margin-block: 0;
+}
+
+/* --- Survol ------------------------------------------------------------- */
+.eco-card:hover {
+	transform: translateY(var(--wp--custom--elevation--survol));
+	box-shadow: var(--wp--preset--shadow--survol);
+	border-color: var(--wp--preset--color--principale);
+}
+
+/* --- Lien principal : toute la carte devient cliquable -------------------- */
+.eco-card a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.eco-card a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+/* --- Focus clavier visible ------------------------------------------------
+   La carte est atteinte au clavier par son lien (touche Tab).
+   Le contour est dessiné sur toute la carte, pas seulement sur le titre. */
+.eco-card a:focus-visible {
+	outline: none;
+}
+
+.eco-card:focus-visible,
+.eco-card:has(a:focus-visible) {
+	outline: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--texte);
+	outline-offset: var(--wp--custom--focus--decalage);
+	border-color: var(--wp--preset--color--principale);
+}
+
+/* Navigateurs sans :has() : le focus reste visible sur le lien lui-même. */
+@supports not selector(:has(*)) {
+	.eco-card a:focus-visible {
+		outline: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--texte);
+		outline-offset: var(--wp--custom--focus--decalage);
+	}
+}
+
+/* --- Éléments internes ---------------------------------------------------- */
+
+/* Ligne principale : icône + textes + badge */
+.eco-card__ligne {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--m);
+}
+
+.eco-card__textes {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--xs);
+}
+
+.eco-card__textes > * {
+	margin-block: 0;
+}
+
+/* Pastille d'icône */
+.eco-card__icone {
+	flex-shrink: 0;
+	display: grid;
+	place-items: center;
+	inline-size: var(--wp--custom--icone--taille);
+	block-size: var(--wp--custom--icone--taille);
+	margin: 0;
+	background-color: var(--wp--preset--color--succes-douce);
+	border-radius: var(--wp--custom--rayon--m);
+}
+
+.eco-card__icone img {
+	inline-size: var(--wp--custom--icone--symbole);
+	block-size: var(--wp--custom--icone--symbole);
+}
+
+/* Titre de la carte */
+.eco-card__titre {
+	font-family: var(--wp--preset--font-family--texte);
+	font-size: var(--wp--preset--font-size--texte);
+	font-weight: var(--wp--custom--graisse--forte);
+}
+
+/* Thème · difficulté · durée */
+.eco-card__meta {
+	font-size: var(--wp--preset--font-size--legende);
+	color: var(--wp--preset--color--texte-discret);
+}
+
+/* Gain du défi */
+.eco-card__badge {
+	flex-shrink: 0;
+	padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--s);
+	font-size: var(--wp--preset--font-size--legende);
+	font-weight: var(--wp--custom--graisse--forte);
+	color: var(--wp--preset--color--texte);
+	background-color: var(--wp--preset--color--principale-douce);
+	border-radius: var(--wp--custom--rayon--rond);
+	white-space: nowrap;
+}
+
+/* --- Variante : défi réussi ---------------------------------------------- */
+.eco-card.is-style-reussi,
+.eco-card--reussi {
+	background-color: var(--wp--preset--color--succes-douce);
+	border-color: var(--wp--preset--color--succes);
+}
+
+.eco-card--reussi .eco-card__icone {
+	background-color: var(--wp--preset--color--surface);
+}
+
+.eco-card--reussi .eco-card__badge {
+	color: var(--wp--preset--color--surface);
+	background-color: var(--wp--preset--color--succes);
+}
+
+/* --- Mouvements réduits --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.eco-card {
+		transition: none;
+	}
+
+	.eco-card:hover {
+		transform: none;
+	}
+}
