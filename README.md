@@ -10,3 +10,10 @@ Création d'un site web proposant des défis écologiques pour aider les jeunes 
 | Walid | Développeur / Contenu | Mise en place du site WordPress, intégration des pages, recherche et rédaction des défis, benchmark | [walid-mz](https://github.com/walid-mz) |
 | Ensemble | Conception & validation | Brainstorming, identité visuelle, choix graphiques, tests, corrections, présentation finale | Iman et Walid |
 | Professeur | Enseignant | Suivi pédagogique | |
+
+## Installer le thème en local (LocalWP)
+
+1. Vérifier que le thème **Twenty Twenty-Five** est installé (thème parent).
+2. Copier ce dépôt dans `wp-content/themes/ecolife/`, puis activer **EcoLife** dans *Apparence › Thèmes*.
+3. Créer une page **Ma semaine** (identifiant `ma-semaine`) : elle utilise automatiquement le modèle `page-ma-semaine`.
+4. L'accueil utilise le modèle `front-page`. Les compositions sont dans *Éditeur › Compositions › EcoLife*.
