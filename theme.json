@@ -107,9 +107,19 @@
 			"transition": {
 				"rapide": "150ms ease-out"
 			},
+			"logo": {
+				"largeur": "6.125rem"
+			},
+			"illustration": {
+				"largeur": "30rem"
+			},
 			"icone": {
 				"taille": "3rem",
-				"symbole": "1.5rem"
+				"symbole": "1.5rem",
+				"lien": "1.5rem"
+			},
+			"jauge": {
+				"hauteur": "0.625rem"
 			},
 			"interligne": {
 				"titres": "1.25",
