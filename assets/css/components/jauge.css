@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Composant : jauges d'économies (.eco-jauges / .eco-jauge)
+   Une barre <progress> native par mesure (€, eau, CO₂) : lisible par les
+   lecteurs d'écran grâce à aria-label. Valeurs issues de theme.json.
+   ========================================================================== */
+
+.eco-jauges {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--m);
+	padding: var(--wp--preset--spacing--m);
+	background-color: var(--wp--preset--color--surface);
+	border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--bordure);
+	border-radius: var(--wp--custom--rayon--l);
+}
+
+.eco-jauge {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--s);
+}
+
+.eco-jauge__ligne {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--s);
+	margin: 0;
+	color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-jauge__ligne strong {
+	color: var(--wp--preset--color--texte);
+	font-weight: var(--wp--custom--graisse--forte);
+}
+
+.eco-jauge__barre {
+	appearance: none;
+	inline-size: 100%;
+	block-size: var(--wp--custom--jauge--hauteur);
+	border: 0;
+	border-radius: var(--wp--custom--rayon--rond);
+	background-color: var(--wp--preset--color--bordure);
+	overflow: hidden;
+}
+
+.eco-jauge__barre::-webkit-progress-bar {
+	background-color: var(--wp--preset--color--bordure);
+	border-radius: var(--wp--custom--rayon--rond);
+}
+
+.eco-jauge__barre::-webkit-progress-value {
+	background-color: var(--wp--preset--color--succes);
+	border-radius: var(--wp--custom--rayon--rond);
+}
+
+.eco-jauge__barre::-moz-progress-bar {
+	background-color: var(--wp--preset--color--succes);
+	border-radius: var(--wp--custom--rayon--rond);
+}
