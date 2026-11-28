@@ -29,7 +29,7 @@ function ecolife_feuilles_de_style() {
 	}
 
 	// Autres composants « eco-… » ajoutés plus tard (jauge, badge…).
-	foreach ( glob( get_theme_file_path( 'assets/css/components/*.css' ) ) as $fichier ) {
+	foreach ( (array) glob( get_stylesheet_directory() . '/assets/css/components/*.css' ) as $fichier ) {
 		$nom = basename( $fichier, '.css' );
 		if ( 'card' !== $nom ) {
 			$feuilles[ 'ecolife-' . $nom ] = 'assets/css/components/' . $nom . '.css';
