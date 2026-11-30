@@ -1,0 +1,16 @@
+/*
+Theme Name: EcoLife
+Theme URI: https://github.com/imanmagg/EcoLife
+Description: Thème enfant de Twenty Twenty-Five pour EcoLife, le site de défis écologiques des 20-30 ans. Les couleurs, polices, tailles et espacements sont déclarés dans theme.json ; les composants « eco-… » vivent dans assets/css/components/.
+Author: Iman Maggouh Essabiri et Walid Meziane
+Template: twentytwentyfive
+Version: 0.1.0
+Requires at least: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ecolife
+*/
+
+/* Ce fichier ne sert qu'à déclarer le thème enfant.
+   Les styles sont dans assets/css/ (chargés par functions.php). */
