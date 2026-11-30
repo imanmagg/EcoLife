@@ -208,7 +208,18 @@
 
 - [ ] Wireframes des pages principales (mobile + ordinateur) — Figma
 - [ ] Maquettes haute fidélité
-- [ ] Design system (palette, typos, composants) → traduit dans `theme.json`
+- [x] Design system (palette, typos, composants) → traduit dans `theme.json`
 - [ ] Rédaction du `Contrat.json` complet
 - [ ] Installation de WordPress en local + thème enfant
 - [ ] Premiers défis rédigés (objectif : 12 au lancement)
+
+---
+
+## 12. Personnalisation : où se trouve chaque élément, et pourquoi
+
+1. **Niveau 1 · Contenus dans Gutenberg** (textes, défis, liens du menu) : le client les modifie sans code, et retrouve nos blocs prêts à l'emploi dans *Éditeur › Compositions* (« Grille de cartes défis », « Accueil — accroche », « Ma semaine »).
+2. **Niveau 2 · `theme.json`** : tous les tokens du design system Figma, nommés par rôle (`principale`, `fond`, `texte`, `succes`…) : 9 couleurs, 2 polices hébergées localement, 5 tailles de texte, 6 espacements, rayons et transitions. Les couleurs personnalisées sont désactivées : le client ne peut choisir que dans la palette, et un changement de couleur se répercute partout, sur le site comme dans l'éditeur.
+3. **Niveau 3 · CSS du thème enfant** (`assets/css/components/card.css`, `jauge.css`, `style.css`) : ce que `theme.json` ne sait pas faire (survol, `:focus-visible`, carte entièrement cliquable, jauges `<progress>`). Aucune valeur n'y est écrite en dur : tout passe par les variables `--wp--preset--…` et `--wp--custom--…`.
+4. **Niveau 4 · Modèles et PHP** (`templates/`, `parts/`, `patterns/*.php`, `functions.php`) : la structure des pages (un seul H1, titres sans saut de niveau). L'en-tête et le pied de page sont des parties de modèle, modifiables une seule fois pour tout le site.
+5. **Blocs natifs plutôt que Bootstrap** : la grille de WordPress (Groupe en variante *Grille*, Colonnes) suffit à nos mises en page responsives (375, 768 et 1280 px). Bootstrap aurait ajouté un second système de grille et de couleurs, du CSS et du JavaScript inutiles (contraire à notre objectif d'éco-conception), et des classes que le client ne peut pas régler dans l'éditeur.
+

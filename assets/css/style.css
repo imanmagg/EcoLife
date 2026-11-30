@@ -1,1 +1,220 @@
+/* ==========================================================================
+   EcoLife — styles de base (en-tête, pied de page, sections des pages)
+   Toutes les valeurs viennent de theme.json (variables --wp--preset--… et
+   --wp--custom--…). Mobile d'abord : les règles « min-width » élargissent.
+   ========================================================================== */
 
+/* --- Garde-fou : jamais de défilement horizontal ------------------------- */
+html,
+body {
+	overflow-x: clip;
+}
+
+strong,
+b {
+	font-weight: var(--wp--custom--graisse--forte);
+}
+
+img,
+svg {
+	max-inline-size: 100%;
+	block-size: auto;
+}
+
+/* --- En-tête ---------------------------------------------------------------- */
+.eco-entete {
+	padding-block: var(--wp--preset--spacing--s);
+	border-block-end: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--bordure);
+}
+
+.eco-logo {
+	margin: 0;
+}
+
+.eco-logo img {
+	display: block;
+	inline-size: var(--wp--custom--logo--largeur);
+}
+
+.eco-navigation {
+	gap: var(--wp--preset--spacing--xl);
+	font-size: var(--wp--preset--font-size--texte);
+	font-weight: var(--wp--custom--graisse--forte);
+}
+
+.eco-navigation .wp-block-navigation-item__content {
+	color: var(--wp--preset--color--texte-discret);
+	text-decoration: none;
+	padding-block: var(--wp--preset--spacing--s);
+	border-block-end: var(--wp--custom--bordure--focus) solid transparent;
+}
+
+.eco-navigation .wp-block-navigation-item__content:hover,
+.eco-navigation .current-menu-item > .wp-block-navigation-item__content,
+.eco-navigation [aria-current="page"] {
+	color: var(--wp--preset--color--texte);
+	border-block-end-color: var(--wp--preset--color--principale);
+}
+
+.eco-navigation :focus-visible,
+.eco-pied :focus-visible,
+.eco-lien-fleche a:focus-visible {
+	outline: var(--wp--custom--bordure--focus) solid currentColor;
+	outline-offset: var(--wp--custom--focus--decalage);
+}
+
+/* Menu mobile ouvert (overlay du bloc Navigation) */
+.eco-navigation .wp-block-navigation__responsive-container.is-menu-open {
+	background-color: var(--wp--preset--color--surface);
+	padding: var(--wp--preset--spacing--l);
+}
+
+.eco-navigation .is-menu-open .wp-block-navigation-item__content {
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: var(--wp--preset--font-size--titre-secondaire);
+}
+
+/* --- Contenu principal --------------------------------------------------- */
+.eco-page {
+	padding-block: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--xxl);
+}
+
+.eco-page > * + * {
+	margin-block-start: var(--wp--preset--spacing--l);
+}
+
+.eco-section > * + * {
+	margin-block-start: var(--wp--preset--spacing--m);
+}
+
+.eco-sous-titre {
+	margin-block-start: var(--wp--preset--spacing--xs);
+}
+
+/* --- Accroche de l'accueil ---------------------------------------------- */
+.eco-hero {
+	gap: var(--wp--preset--spacing--xl);
+}
+
+.eco-hero .wp-block-column > * + * {
+	margin-block-start: var(--wp--preset--spacing--m);
+}
+
+.eco-hero .wp-block-buttons {
+	margin-block-start: var(--wp--preset--spacing--l);
+}
+
+.eco-hero__image {
+	margin: 0;
+}
+
+.eco-hero__image img {
+	display: block;
+	inline-size: 100%;
+	max-inline-size: var(--wp--custom--illustration--largeur);
+	margin-inline: auto;
+}
+
+/* Sur mobile, le bouton prend toute la largeur (cible facile au pouce). */
+.eco-hero .wp-block-button {
+	inline-size: 100%;
+}
+
+.eco-hero .wp-block-button__link {
+	inline-size: 100%;
+}
+
+/* --- Bandeau de réussite ------------------------------------------------- */
+.eco-bandeau {
+	gap: var(--wp--preset--spacing--s);
+	align-items: center;
+	padding: var(--wp--preset--spacing--m);
+	background-color: var(--wp--preset--color--succes-douce);
+	border-radius: var(--wp--custom--rayon--l);
+}
+
+.eco-bandeau > * {
+	margin: 0;
+}
+
+.eco-bandeau__icone img {
+	display: block;
+	inline-size: var(--wp--custom--icone--symbole);
+}
+
+/* --- Colonnes de Ma semaine ---------------------------------------------- */
+.eco-colonnes {
+	gap: var(--wp--preset--spacing--xl);
+}
+
+.eco-colonnes .wp-block-column > * + * {
+	margin-block-start: var(--wp--preset--spacing--m);
+}
+
+/* --- Lien avec flèche (« Bloqué sur un défi ? ») ------------------------- */
+.eco-lien-fleche a {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--xs);
+	font-weight: var(--wp--custom--graisse--forte);
+	text-decoration: none;
+}
+
+.eco-lien-fleche a::after {
+	content: "";
+	inline-size: var(--wp--custom--icone--lien);
+	block-size: var(--wp--custom--icone--lien);
+	background: currentColor;
+	mask: url("../img/icone-chevron.svg") center / contain no-repeat;
+}
+
+.eco-lien-fleche a:hover {
+	text-decoration: underline;
+}
+
+/* --- Grille de cartes ---------------------------------------------------- */
+.eco-grille {
+	gap: var(--wp--preset--spacing--m);
+}
+
+/* --- Pied de page -------------------------------------------------------- */
+.eco-pied {
+	padding-block: var(--wp--preset--spacing--xl);
+}
+
+.eco-pied__barre {
+	gap: var(--wp--preset--spacing--m);
+}
+
+.eco-pied__logo {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: var(--wp--preset--font-size--titre-secondaire);
+	font-weight: var(--wp--custom--graisse--titres);
+}
+
+.eco-pied__liens {
+	gap: var(--wp--preset--spacing--s) var(--wp--preset--spacing--l);
+	font-size: var(--wp--preset--font-size--legende);
+}
+
+.eco-pied a {
+	color: var(--wp--preset--color--surface);
+	text-decoration: none;
+}
+
+.eco-pied a:hover {
+	text-decoration: underline;
+}
+
+/* --- Tablette et ordinateur ---------------------------------------------- */
+@media (min-width: 48em) {
+	.eco-page {
+		padding-block: var(--wp--preset--spacing--xxl);
+	}
+
+	.eco-hero .wp-block-button,
+	.eco-hero .wp-block-button__link {
+		inline-size: auto;
+	}
+}
