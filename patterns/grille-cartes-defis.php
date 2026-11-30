@@ -4,7 +4,7 @@
  * Slug: ecolife/grille-cartes-defis
  * Categories: ecolife
  * Keywords: défis, cartes, grille
- * Description: Les 3 défis de la semaine en cartes « eco-card » dans un Groupe en variante Grille (3 colonnes sur ordinateur, 1 sur mobile).
+ * Description: Les 3 défis (chaque carte est un élément article) de la semaine en cartes « eco-card » dans un Groupe en variante Grille (3 colonnes sur ordinateur, 1 sur mobile).
  *
  * @package EcoLife
  */
@@ -16,6 +16,7 @@ $ecolife_defis = array(
 		'meta'  => 'Eau · Facile · 7 jours',
 		'gain'  => '+ 6,40 €',
 		'lien'  => '/defis/une-douche-de-5-minutes/',
+		'ancre' => 'defi-douche',
 	),
 	array(
 		'icone' => 'icone-velo.svg',
@@ -23,6 +24,7 @@ $ecolife_defis = array(
 		'meta'  => 'Transport · Moyen · 7 jours',
 		'gain'  => '+ 5 €',
 		'lien'  => '/defis/deux-trajets-a-velo/',
+		'ancre' => 'defi-velo',
 	),
 	array(
 		'icone' => 'icone-sac.svg',
@@ -30,14 +32,15 @@ $ecolife_defis = array(
 		'meta'  => 'Alimentation · Facile · 1 fois',
 		'gain'  => '+ 3 €',
 		'lien'  => '/defis/un-repas-sans-viande/',
+		'ancre' => 'defi-repas',
 	),
 );
 ?>
 <!-- wp:group {"metadata":{"name":"Grille de cartes défis"},"className":"eco-grille","layout":{"type":"grid","minimumColumnWidth":"20rem"}} -->
 <div class="wp-block-group eco-grille">
 <?php foreach ( $ecolife_defis as $ecolife_defi ) : ?>
-<!-- wp:group {"metadata":{"name":"Carte défi"},"className":"eco-card","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-card"><!-- wp:group {"className":"eco-card__ligne","layout":{"type":"default"}} -->
+<!-- wp:group {"tagName":"article","metadata":{"name":"Carte défi"},"anchor":"<?php echo esc_attr( $ecolife_defi['ancre'] ); ?>","className":"eco-card","layout":{"type":"default"}} -->
+<article id="<?php echo esc_attr( $ecolife_defi['ancre'] ); ?>" class="wp-block-group eco-card"><!-- wp:group {"className":"eco-card__ligne","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card__ligne"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"eco-card__icone"} -->
 <figure class="wp-block-image size-full eco-card__icone"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/' . $ecolife_defi['icone'] ) ); ?>" alt=""/></figure>
 <!-- /wp:image -->
@@ -55,7 +58,7 @@ $ecolife_defis = array(
 <!-- wp:paragraph {"className":"eco-card__badge"} -->
 <p class="eco-card__badge"><?php echo esc_html( $ecolife_defi['gain'] ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
+<!-- /wp:group --></article>
 <!-- /wp:group -->
 <?php endforeach; ?>
 </div>
