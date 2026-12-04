@@ -9,14 +9,10 @@
  * @package EcoLife
  */
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"Les défis du moment"},"anchor":"defis-du-moment","className":"eco-section eco-defis-du-moment","layout":{"type":"default"}} -->
-<section id="defis-du-moment" class="wp-block-group eco-section eco-defis-du-moment"><!-- wp:heading -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Les défis du moment"},"className":"eco-section","layout":{"type":"default"}} -->
+<section class="wp-block-group eco-section"><!-- wp:heading -->
 <h2 class="wp-block-heading">Les défis du moment</h2>
 <!-- /wp:heading -->
 
-<!-- wp:pattern {"slug":"ecolife/grille-cartes-defis"} /-->
-
-<!-- wp:paragraph {"className":"eco-lien-fleche"} -->
-<p class="eco-lien-fleche"><a href="<?php echo esc_url( home_url( '/tous-les-defis/' ) ); ?>">Voir tous les défis</a></p>
-<!-- /wp:paragraph --></section>
+<!-- wp:pattern {"slug":"ecolife/grille-cartes-defis"} /--></section>
 <!-- /wp:group -->
