@@ -63,9 +63,9 @@ Labels utilisés : `design`, `front-end`, `contenu`, `ia`, `bug`, `docs`.
 
 | Personne | Rôle principal | Tâches | GitHub |
 | --- | --- | --- | --- |
-| Iman | Cheffe de projet / UX-UI | Organisation du projet, répartition des tâches, suivi de l'avancement, wireframes, maquettes, parcours utilisateur | [imanmagg](https://github.com/imanmagg) |
+| Walid | Cheffe de projet / UX-UI | Organisation du projet, répartition des tâches, suivi de l'avancement, wireframes, maquettes, parcours utilisateur | [imanmagg]((https://github.com/walid-mz)) |
 | Walid | Développeur / Contenu | Mise en place du site WordPress, intégration des pages, recherche et rédaction des défis, benchmark | [walid-mz](https://github.com/walid-mz) |
-| Ensemble | Conception & validation | Brainstorming, identité visuelle, choix graphiques, tests, corrections, présentation finale | Iman et Walid |
+| Ensemble | Conception & validation | Brainstorming, identité visuelle, choix graphiques, tests, corrections, présentation finale | Walid |
 | Professeur | Enseignant | Suivi pédagogique | |
 
 ## Installer le thème en local (LocalWP)
