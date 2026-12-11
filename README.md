@@ -74,3 +74,38 @@ Labels utilisés : `design`, `front-end`, `contenu`, `ia`, `bug`, `docs`.
 2. Copier ce dépôt dans `wp-content/themes/ecolife/`, puis activer **EcoLife** dans *Apparence › Thèmes*.
 3. Créer une page **Ma semaine** (identifiant `ma-semaine`) : elle utilise automatiquement le modèle `page-ma-semaine`.
 4. L'accueil utilise le modèle `front-page`. Les compositions sont dans *Éditeur › Compositions › EcoLife*.
+
+## Pages et interactions
+
+Les pages sont créées automatiquement à l'activation du thème (ou à la première visite du tableau de bord), avec le bon slug. Chaque page utilise son modèle `templates/page-{slug}.html`.
+
+| Page | Adresse | Ce qui se passe |
+|---|---|---|
+| Accueil | `/` | Accroche, 3 défis du moment |
+| Je commence | `/je-commence/` | Diagnostic : une question par écran, barre de progression, retour arrière, puis « On prépare tes 3 défis… » |
+| Ma semaine | `/ma-semaine/` | État vide sans diagnostic ; sinon jour X sur 7, les 3 défis, bouton « J'ai réussi ce défi », jauges €, eau, CO₂ |
+| Fiche défi | `/defi/?d=douche` | Détail d'un défi du catalogue, « Je relève ce défi » |
+| Défi de rechange | `/defi-de-rechange/` | Raison du blocage, puis un autre défi (version simulée, sans IA) |
+| Tous les défis | `/tous-les-defis/` | Catalogue et filtres (thème, Facile) |
+| Mon bilan | `/mon-bilan/` | Total, jauges, cumul, profil, nouvelle semaine, fenêtre « Partager mon résultat » |
+| Créer mon compte · Compte créé | `/creer-mon-compte/`, `/compte-cree/` | Formulaire validé en JavaScript (prototype : aucun compte serveur) |
+| D'où viennent les chiffres ? | `/d-ou-viennent-les-chiffres/` | Sources et méthode (blocs natifs, modifiables) |
+| Contact · Mentions légales | `/contact/`, `/mentions-legales/` | Texte de départ à compléter dans l'éditeur |
+
+### Les interactions (« Quand je…, le site… »)
+
+| Quand je… | Le site… |
+|---|---|
+| clique sur « Suivant » sans réponse | affiche « Choisis une réponse pour continuer. » sous la question |
+| réponds aux 4 questions | affiche « On prépare tes 3 défis… » 2 s, puis Ma semaine |
+| clique sur « J'ai réussi ce défi » | passe la carte en « Réussi », remplit les jauges, affiche le bandeau « Bravo… » |
+| suis bloqué sur un défi | me propose un défi du même thème, avec le même gain si possible |
+| choisis un filtre dans Tous les défis | n'affiche que ces défis et annonce leur nombre (aria-live) |
+| envoie le formulaire de compte mal rempli | affiche un message sous chaque champ et place le focus sur le premier |
+| clique sur « Partager mon résultat » | ouvre une fenêtre `<dialog>` : copier le lien ou télécharger une image |
+
+### Données
+
+- `data/defis.json` : le catalogue des défis, lu par `assets/js/main.js` (adresse fournie par l'objet `ECO`, écrit dans `functions.php`). Chaque chargement prévoit 4 états : chargement, affiché, vide, erreur.
+- La semaine de la personne (défis, défis réussis, réponses) et son prénom restent **dans son navigateur** (`localStorage`). Aucun e-mail ni mot de passe n'est enregistré.
+- **À faire** : la règle qui choisit les 3 défis à partir des 4 réponses est provisoire (`choisirDefis()` dans `main.js`). Elle sera remplacée par la règle du plan B de la feuille 1 (cours Déploiement IA). Les gains et les sources des défis sont ceux des maquettes : à vérifier (`etat_source`).
