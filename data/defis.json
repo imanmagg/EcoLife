@@ -1,0 +1,124 @@
+{
+  "projet": "ecolife",
+  "version": "2026-12-11",
+  "note": "Défis repris des maquettes Figma. Les gains, litres et kg de CO2 sont ceux des maquettes : à vérifier avec une source avant la mise en ligne (champ « etat_source »).",
+  "themes": {
+    "eau": "Eau",
+    "transport": "Transport",
+    "dechets": "Déchets",
+    "alimentation": "Alimentation"
+  },
+  "defis": [
+    {
+      "id": "douche",
+      "titre": "Une douche de 5 minutes",
+      "theme": "eau",
+      "niveau": "Facile",
+      "duree": "7 jours",
+      "gain_euros": 6.4,
+      "eau_litres": 1200,
+      "co2_kg": 0.4,
+      "icone": "icone-goutte.svg",
+      "illustration": "illustration-douche.svg",
+      "illustration_alt": "Illustration : une douche dont l'eau coule à côté d'un minuteur réglé sur 5 minutes",
+      "etapes": [
+        "Règle un minuteur de 5 minutes sur ton téléphone.",
+        "Coupe l'eau pendant que tu te savonnes."
+      ],
+      "source": "ADEME — une minute de douche = environ 12 L d'eau chaude.",
+      "etat_source": "à vérifier",
+      "actif": true
+    },
+    {
+      "id": "velo",
+      "titre": "Deux trajets à vélo",
+      "theme": "transport",
+      "niveau": "Moyen",
+      "duree": "7 jours",
+      "gain_euros": 5,
+      "eau_litres": 0,
+      "co2_kg": 1.2,
+      "icone": "icone-velo.svg",
+      "etapes": [
+        "Choisis deux trajets courts de ta semaine que tu fais d'habitude en voiture.",
+        "Prépare ton vélo la veille : pneus gonflés, éclairage, antivol."
+      ],
+      "source": "À compléter.",
+      "etat_source": "à compléter",
+      "actif": true
+    },
+    {
+      "id": "gourde",
+      "titre": "Une gourde au lieu des bouteilles",
+      "theme": "dechets",
+      "niveau": "Facile",
+      "duree": "7 jours",
+      "gain_euros": 4,
+      "eau_litres": 0,
+      "co2_kg": 0,
+      "icone": "icone-poubelle.svg",
+      "etapes": [
+        "Remplis une gourde au robinet avant de sortir.",
+        "Garde-la dans ton sac toute la semaine."
+      ],
+      "source": "À compléter.",
+      "etat_source": "à compléter",
+      "actif": true
+    },
+    {
+      "id": "repas",
+      "titre": "Un repas sans viande",
+      "theme": "alimentation",
+      "niveau": "Facile",
+      "duree": "1 fois",
+      "gain_euros": 3,
+      "eau_litres": 0,
+      "co2_kg": 0.5,
+      "icone": "icone-sac.svg",
+      "etapes": [
+        "Choisis un jour de la semaine pour ton repas sans viande.",
+        "Prépare la liste de courses la veille."
+      ],
+      "source": "À compléter.",
+      "etat_source": "à compléter",
+      "actif": true
+    },
+    {
+      "id": "tram-repas",
+      "titre": "Un trajet en tram + un repas maison",
+      "theme": "transport",
+      "niveau": "Facile",
+      "duree": "7 jours",
+      "gain_euros": 5,
+      "eau_litres": 0,
+      "co2_kg": 1.2,
+      "icone": "icone-sac.svg",
+      "etapes": [
+        "Remplace un trajet en voiture par le tram.",
+        "Prépare un repas maison au lieu d'un plat à emporter."
+      ],
+      "source": "À compléter.",
+      "etat_source": "à compléter",
+      "actif": true
+    },
+    {
+      "id": "chauffe-eau",
+      "titre": "Couper le chauffe-eau la nuit",
+      "theme": "eau",
+      "niveau": "Moyen",
+      "duree": "7 jours",
+      "gain_euros": 2.5,
+      "eau_litres": 0,
+      "co2_kg": 0,
+      "icone": "icone-goutte.svg",
+      "etapes": [
+        "Demande d'abord l'accord de ton propriétaire ou de tes colocataires.",
+        "Programme ou coupe le chauffe-eau avant d'aller dormir."
+      ],
+      "source": "À compléter.",
+      "etat_source": "à compléter",
+      "actif": true
+    }
+  ],
+  "semaine_par_defaut": ["douche", "velo", "repas"]
+}
