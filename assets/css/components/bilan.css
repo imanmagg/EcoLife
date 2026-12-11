@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Composant : bilan (.eco-total, .eco-profil) et colonnes de Ma semaine
+   ========================================================================== */
+
+.eco-disposition {
+	display: grid;
+	gap: var(--wp--preset--spacing--l);
+}
+
+.eco-disposition__principal,
+.eco-disposition__lateral {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--m);
+	min-inline-size: 0;
+}
+
+.eco-disposition__principal > *,
+.eco-disposition__lateral > * {
+	margin: 0;
+}
+
+@media (min-width: 64em) {
+	.eco-disposition {
+		grid-template-columns: 2fr 1fr;
+		align-items: start;
+	}
+}
+
+.eco-semaine,
+.eco-bilan {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--m);
+}
+
+.eco-semaine > *,
+.eco-bilan > * {
+	margin: 0;
+}
+
+.eco-cartes-liste {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--s);
+}
+
+/* Total de la semaine */
+.eco-total {
+	padding: var(--wp--preset--spacing--l);
+	text-align: center;
+	background-color: var(--wp--preset--color--principale-douce);
+	border-radius: var(--wp--custom--rayon--l);
+}
+
+.eco-total > * {
+	margin: 0;
+}
+
+.eco-total__chiffre {
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: var(--wp--preset--font-size--chiffre-cle);
+	font-weight: var(--wp--custom--graisse--titres);
+}
+
+.eco-total__texte {
+	color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-cumul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--s);
+	color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-cumul strong {
+	color: var(--wp--preset--color--texte);
+}
+
+/* Profil */
+.eco-profil {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--s);
+	padding: var(--wp--preset--spacing--m);
+	background-color: var(--wp--preset--color--surface);
+	border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--bordure);
+	border-radius: var(--wp--custom--rayon--l);
+}
+
+.eco-profil > * {
+	margin: 0;
+}
+
+.eco-profil__avatar {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	inline-size: var(--wp--custom--icone--taille);
+	block-size: var(--wp--custom--icone--taille);
+	background-color: var(--wp--preset--color--succes-douce);
+	border-radius: var(--wp--custom--rayon--rond);
+}
+
+.eco-profil__infos {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.eco-profil__infos > * {
+	margin: 0;
+}
+
+.eco-profil__nom {
+	font-weight: var(--wp--custom--graisse--forte);
+}
+
+.eco-profil__detail {
+	font-size: var(--wp--preset--font-size--legende);
+	color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-lien-simple {
+	padding: 0;
+	font: inherit;
+	font-size: var(--wp--preset--font-size--legende);
+	font-weight: var(--wp--custom--graisse--forte);
+	color: var(--wp--preset--color--texte);
+	background: none;
+	border: 0;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.eco-confirmation {
+	text-align: center;
+}
+
+/* Page « D'où viennent les chiffres » */
+.eco-sources {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--m);
+	margin-block: var(--wp--preset--spacing--l);
+}
+
+.eco-source {
+	gap: var(--wp--preset--spacing--m);
+	padding: var(--wp--preset--spacing--m);
+	background-color: var(--wp--preset--color--surface);
+	border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--bordure);
+	border-radius: var(--wp--custom--rayon--l);
+}
+
+.eco-sources > *,
+.eco-source > *,
+.eco-source__textes > * {
+	margin: 0;
+}
+
+.eco-source__icone {
+	flex-shrink: 0;
+}
+
+.eco-source__titre {
+	font-family: var(--wp--preset--font-family--texte);
+	font-size: var(--wp--preset--font-size--texte);
+	font-weight: var(--wp--custom--graisse--forte);
+}

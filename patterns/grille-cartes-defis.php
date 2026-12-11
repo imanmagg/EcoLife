@@ -15,7 +15,7 @@ $ecolife_defis = array(
 		'titre' => 'Une douche de 5 minutes',
 		'meta'  => 'Eau · Facile · 7 jours',
 		'gain'  => '+ 6,40 €',
-		'lien'  => '/defis/une-douche-de-5-minutes/',
+		'lien'  => '/defi/?d=douche',
 		'ancre' => 'defi-douche',
 	),
 	array(
@@ -23,7 +23,7 @@ $ecolife_defis = array(
 		'titre' => 'Deux trajets à vélo',
 		'meta'  => 'Transport · Moyen · 7 jours',
 		'gain'  => '+ 5 €',
-		'lien'  => '/defis/deux-trajets-a-velo/',
+		'lien'  => '/defi/?d=velo',
 		'ancre' => 'defi-velo',
 	),
 	array(
@@ -31,7 +31,7 @@ $ecolife_defis = array(
 		'titre' => 'Un repas sans viande',
 		'meta'  => 'Alimentation · Facile · 1 fois',
 		'gain'  => '+ 3 €',
-		'lien'  => '/defis/un-repas-sans-viande/',
+		'lien'  => '/defi/?d=repas',
 		'ancre' => 'defi-repas',
 	),
 );

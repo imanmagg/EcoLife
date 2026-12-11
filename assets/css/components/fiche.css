@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Composant : fiche défi (.eco-fiche) et défi de rechange (.eco-rechange)
+   ========================================================================== */
+
+.eco-fiche {
+	display: grid;
+	gap: var(--wp--preset--spacing--l);
+	margin-block-start: var(--wp--preset--spacing--m);
+}
+
+.eco-fiche__visuel {
+	display: grid;
+	place-items: center;
+	min-block-size: calc(2 * var(--wp--custom--icone--grand));
+	padding: var(--wp--preset--spacing--l);
+	background-color: var(--wp--preset--color--succes-douce);
+	border-radius: var(--wp--custom--rayon--l);
+}
+
+.eco-fiche__visuel:empty {
+	display: none;
+}
+
+.eco-fiche__visuel img {
+	inline-size: 100%;
+	max-inline-size: var(--wp--custom--illustration--largeur);
+}
+
+.eco-fiche__visuel .eco-fiche__symbole {
+	inline-size: var(--wp--custom--icone--grand);
+}
+
+.eco-fiche__texte {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--s);
+}
+
+.eco-fiche__texte > * {
+	margin: 0;
+}
+
+.eco-fiche__titre {
+	font-size: var(--wp--preset--font-size--titre-principal);
+}
+
+.eco-fiche__gain {
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: var(--wp--preset--font-size--chiffre-cle);
+	font-weight: var(--wp--custom--graisse--titres);
+	color: var(--wp--preset--color--succes);
+}
+
+.eco-fiche__etapes {
+	padding-inline-start: 1.25em;
+}
+
+.eco-fiche__etapes li + li {
+	margin-block-start: var(--wp--preset--spacing--xs);
+}
+
+.eco-fiche .wp-element-button {
+	margin-block-start: var(--wp--preset--spacing--s);
+}
+
+@media (min-width: 48em) {
+	.eco-fiche {
+		grid-template-columns: 1fr 1fr;
+		align-items: start;
+	}
+}
+
+/* Défi de rechange */
+.eco-rechange {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--m);
+	margin-block-start: var(--wp--preset--spacing--m);
+}
+
+.eco-rechange > *,
+.eco-rechange__form > *,
+.eco-rechange__propose > * {
+	margin: 0;
+}
+
+.eco-rechange__form,
+.eco-rechange__propose,
+.eco-rechange__carte {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--m);
+	inline-size: 100%;
+}
+
+.eco-rechange__titre {
+	font-size: var(--wp--preset--font-size--titre-principal);
+}
