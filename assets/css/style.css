@@ -63,6 +63,30 @@ svg {
 	outline-offset: var(--wp--custom--focus--decalage);
 }
 
+/* Tablette (600 px à 64em) : menu horizontal plus serré, sans couper un libellé */
+.eco-navigation .wp-block-navigation-item__content {
+	white-space: nowrap;
+}
+
+@media (max-width: 63.99em) {
+	.eco-navigation,
+	.eco-navigation .wp-block-navigation__container {
+		gap: var(--wp--preset--spacing--s) var(--wp--preset--spacing--m);
+	}
+}
+
+/* Entre 600 et 700 px, les 5 liens ne tiennent pas sur une ligne : on garde
+   le bouton « menu » du bloc Navigation (WordPress le cache dès 600 px). */
+@media (max-width: 43.74em) {
+	.eco-navigation .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.eco-navigation .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
 /* Menu mobile ouvert (overlay du bloc Navigation) */
 .eco-navigation .wp-block-navigation__responsive-container.is-menu-open {
 	background-color: var(--wp--preset--color--surface);
