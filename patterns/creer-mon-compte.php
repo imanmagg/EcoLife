@@ -18,7 +18,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<form id="eco-compte" class="eco-formulaire" action="<?php echo esc_url( home_url( '/compte-cree/' ) ); ?>" method="post" novalidate>
+<form id="eco-compte" class="eco-formulaire" action="<?php echo esc_url( ecolife_lien( 'compte-cree' ) ); ?>" method="post" novalidate>
 	<p class="eco-champ">
 		<label for="prenom">Prénom</label>
 		<input type="text" id="prenom" name="prenom" autocomplete="given-name" required maxlength="40" aria-describedby="aide-prenom erreur-prenom">
@@ -39,7 +39,7 @@
 	</p>
 	<p class="eco-boutons eco-boutons--colonne">
 		<button type="submit" class="wp-element-button eco-bouton-large" disabled>Créer mon compte</button>
-		<a class="eco-bouton-secondaire eco-bouton-large" href="<?php echo esc_url( home_url( '/ma-semaine/' ) ); ?>">Plus tard</a>
+		<a class="eco-bouton-secondaire eco-bouton-large" href="<?php echo esc_url( ecolife_lien( 'ma-semaine' ) ); ?>">Plus tard</a>
 	</p>
 	<p class="eco-note">Version de démonstration : aucun compte n'est encore créé sur le serveur. Seul ton prénom est gardé, dans ton navigateur.</p>
 </form>

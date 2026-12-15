@@ -34,7 +34,15 @@
 	/* Outils                                                               */
 	/* ------------------------------------------------------------------ */
 
-	const adresse = (chemin) => new URL(chemin.replace(/^\//, ''), CONFIG.homeUrl).href;
+	// Adresse d'une page : « /slug/?param=valeur » devient la vraie adresse de
+	// la page (CONFIG.pages, écrit par PHP), quel que soit le réglage des permaliens.
+	function adresse(chemin) {
+		const [route, requete] = chemin.split('?');
+		const slug = route.replace(/^\/|\/$/g, '');
+		const url = new URL((CONFIG.pages && CONFIG.pages[slug]) || slug + (slug ? '/' : ''), CONFIG.homeUrl);
+		new URLSearchParams(requete || '').forEach((valeur, nom) => url.searchParams.set(nom, valeur));
+		return url.href;
+	}
 	const image = (fichier) => CONFIG.themeUrl + '/assets/img/' + fichier;
 
 	// Stockage dans le navigateur : peut être indisponible (navigation privée…).
@@ -201,9 +209,10 @@
 	/* ------------------------------------------------------------------ */
 
 	function marquerPageEnCours() {
-		const parents = { '/defi/': '/ma-semaine/', '/defi-de-rechange/': '/ma-semaine/', '/creer-mon-compte/': '/mon-bilan/', '/compte-cree/': '/mon-bilan/' };
+		const parents = { defi: 'ma-semaine', 'defi-de-rechange': 'ma-semaine', 'creer-mon-compte': 'mon-bilan', 'compte-cree': 'mon-bilan' };
 		const chemin = window.location.pathname;
-		const cible = parents[chemin] || chemin;
+		const slug = Object.keys(CONFIG.pages || {}).find((s) => new URL(CONFIG.pages[s]).pathname === chemin);
+		const cible = slug && parents[slug] ? new URL(adresse('/' + parents[slug] + '/')).pathname : chemin;
 		document.querySelectorAll('.eco-navigation a').forEach((lien) => {
 			if (new URL(lien.href).pathname === cible) lien.setAttribute('aria-current', 'page');
 		});

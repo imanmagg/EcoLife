@@ -96,6 +96,7 @@ function ecolife_charger_scripts() {
 				'themeUrl' => get_stylesheet_directory_uri(),
 				'homeUrl'  => home_url( '/' ),
 				'donnees'  => get_theme_file_uri( 'data/defis.json' ),
+				'pages'    => array_map( 'ecolife_lien', array_combine( array_keys( ecolife_pages_du_site() ), array_keys( ecolife_pages_du_site() ) ) ),
 			)
 		) . ';',
 		'before'
@@ -187,3 +188,35 @@ function ecolife_contenu_de_depart( $slug ) {
 	return $blocs;
 }
 add_action( 'admin_init', 'ecolife_creer_pages' );
+
+/**
+ * Adresse d'une page du site à partir de son slug, quel que soit le réglage
+ * des permaliens (ex. /je-commence/ ou /index.php/je-commence/ sur un
+ * serveur sans réécriture d'adresses).
+ *
+ * @param string $slug       Slug de la page ('' = accueil).
+ * @param array  $parametres Paramètres à ajouter (ex. array( 'd' => 'douche' )).
+ * @return string
+ */
+function ecolife_lien( $slug, $parametres = array() ) {
+	$page = $slug ? get_page_by_path( $slug ) : null;
+	$url  = $page ? get_permalink( $page ) : home_url( $slug ? '/' . $slug . '/' : '/' );
+	return $parametres ? add_query_arg( $parametres, $url ) : $url;
+}
+
+/**
+ * Les liens de navigation écrits « /slug/ » dans les parties de modèle
+ * (en-tête, pied de page) pointent vers la vraie adresse de la page.
+ *
+ * @param string $html  HTML du lien rendu.
+ * @param array  $block Bloc core/navigation-link.
+ * @return string
+ */
+function ecolife_liens_de_navigation( $html, $block ) {
+	$url = isset( $block['attrs']['url'] ) ? $block['attrs']['url'] : '';
+	if ( preg_match( '#^/([a-z0-9-]*)/?$#', $url, $morceaux ) ) {
+		$html = str_replace( 'href="' . esc_url( $url ) . '"', 'href="' . esc_url( ecolife_lien( $morceaux[1] ) ) . '"', $html );
+	}
+	return $html;
+}
+add_filter( 'render_block_core/navigation-link', 'ecolife_liens_de_navigation', 10, 2 );

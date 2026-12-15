@@ -15,7 +15,7 @@ $ecolife_defis = array(
 		'titre' => 'Une douche de 5 minutes',
 		'meta'  => 'Eau · Facile · 7 jours',
 		'gain'  => '+ 6,40 €',
-		'lien'  => '/defi/?d=douche',
+		'lien'  => ecolife_lien( 'defi', array( 'd' => 'douche' ) ),
 		'ancre' => 'defi-douche',
 	),
 	array(
@@ -23,7 +23,7 @@ $ecolife_defis = array(
 		'titre' => 'Deux trajets à vélo',
 		'meta'  => 'Transport · Moyen · 7 jours',
 		'gain'  => '+ 5 €',
-		'lien'  => '/defi/?d=velo',
+		'lien'  => ecolife_lien( 'defi', array( 'd' => 'velo' ) ),
 		'ancre' => 'defi-velo',
 	),
 	array(
@@ -31,7 +31,7 @@ $ecolife_defis = array(
 		'titre' => 'Un repas sans viande',
 		'meta'  => 'Alimentation · Facile · 1 fois',
 		'gain'  => '+ 3 €',
-		'lien'  => '/defi/?d=repas',
+		'lien'  => ecolife_lien( 'defi', array( 'd' => 'repas' ) ),
 		'ancre' => 'defi-repas',
 	),
 );
@@ -47,7 +47,7 @@ $ecolife_defis = array(
 
 <!-- wp:group {"className":"eco-card__textes","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card__textes"><!-- wp:heading {"level":3,"className":"eco-card__titre"} -->
-<h3 class="wp-block-heading eco-card__titre"><a href="<?php echo esc_url( home_url( $ecolife_defi['lien'] ) ); ?>"><?php echo esc_html( $ecolife_defi['titre'] ); ?></a></h3>
+<h3 class="wp-block-heading eco-card__titre"><a href="<?php echo esc_url( $ecolife_defi['lien'] ); ?>"><?php echo esc_html( $ecolife_defi['titre'] ); ?></a></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"eco-card__meta"} -->

@@ -17,6 +17,6 @@
 <!-- wp:pattern {"slug":"ecolife/grille-cartes-defis"} /-->
 
 <!-- wp:paragraph {"className":"eco-lien-fleche"} -->
-<p class="eco-lien-fleche"><a href="<?php echo esc_url( home_url( '/tous-les-defis/' ) ); ?>">Voir tous les défis</a></p>
+<p class="eco-lien-fleche"><a href="<?php echo esc_url( ecolife_lien( 'tous-les-defis' ) ); ?>">Voir tous les défis</a></p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->

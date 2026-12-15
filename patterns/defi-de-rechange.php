@@ -10,7 +10,7 @@
  */
 ?>
 <!-- wp:html -->
-<p><a class="eco-lien-retour" href="<?php echo esc_url( home_url( '/ma-semaine/' ) ); ?>">Ma semaine</a></p>
+<p><a class="eco-lien-retour" href="<?php echo esc_url( ecolife_lien( 'ma-semaine' ) ); ?>">Ma semaine</a></p>
 <div id="eco-rechange" class="eco-rechange">
 	<p class="eco-pastille">Défi de rechange</p>
 	<h1 class="eco-rechange__titre">Qu'est-ce qui te bloque ?</h1>
@@ -35,7 +35,7 @@
 		<p class="eco-etiquette">⚙ Version simulée : sans IA. Défi choisi dans notre catalogue, dans le même thème quand c'est possible.</p>
 		<p class="eco-boutons">
 			<button type="button" class="wp-element-button eco-bouton-large" data-action="prendre">Je prends ce défi</button>
-			<a class="eco-bouton-secondaire eco-bouton-large" href="<?php echo esc_url( home_url( '/ma-semaine/' ) ); ?>">Garder mon défi</a>
+			<a class="eco-bouton-secondaire eco-bouton-large" href="<?php echo esc_url( ecolife_lien( 'ma-semaine' ) ); ?>">Garder mon défi</a>
 		</p>
 	</section>
 </div>

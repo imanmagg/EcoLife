@@ -10,13 +10,13 @@
  */
 ?>
 <!-- wp:html -->
-<p><a class="eco-lien-retour" href="<?php echo esc_url( home_url( '/ma-semaine/' ) ); ?>">Ma semaine</a></p>
+<p><a class="eco-lien-retour" href="<?php echo esc_url( ecolife_lien( 'ma-semaine' ) ); ?>">Ma semaine</a></p>
 <article id="eco-fiche" class="eco-fiche">
 	<div class="eco-fiche__visuel"></div>
 	<div class="eco-fiche__texte">
 		<h1 id="eco-fiche-titre" class="eco-fiche__titre">Fiche défi</h1>
 		<p class="eco-note">Chargement du défi…</p>
-		<noscript><p class="eco-note">Active JavaScript pour voir ce défi, ou consulte <a href="<?php echo esc_url( home_url( '/tous-les-defis/' ) ); ?>">tous les défis</a>.</p></noscript>
+		<noscript><p class="eco-note">Active JavaScript pour voir ce défi, ou consulte <a href="<?php echo esc_url( ecolife_lien( 'tous-les-defis' ) ); ?>">tous les défis</a>.</p></noscript>
 	</div>
 </article>
 <!-- /wp:html -->

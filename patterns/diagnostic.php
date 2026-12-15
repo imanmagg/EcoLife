@@ -58,7 +58,7 @@ $ecolife_total = count( $ecolife_questions );
 <!-- /wp:heading -->
 
 <!-- wp:html -->
-<form id="eco-diagnostic" class="eco-diagnostic" action="<?php echo esc_url( home_url( '/ma-semaine/' ) ); ?>" method="get" novalidate>
+<form id="eco-diagnostic" class="eco-diagnostic" action="<?php echo esc_url( ecolife_lien( 'ma-semaine' ) ); ?>" method="get" novalidate>
 	<button type="button" class="eco-lien-retour" data-action="precedent" hidden>Question précédente</button>
 
 	<div class="eco-progression" hidden>
