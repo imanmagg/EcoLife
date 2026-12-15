@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Composant : filtres de « Tous les défis » (.eco-filtres)
+   Des boutons à bascule : aria-pressed porte l'état, le CSS le montre.
+   ========================================================================== */
+
+.eco-filtres {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--xs);
+	margin-block: var(--wp--preset--spacing--m);
+}
+
+.eco-filtre {
+	min-block-size: var(--wp--custom--cible--min);
+	padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--m);
+	font: inherit;
+	font-size: var(--wp--preset--font-size--legende);
+	font-weight: var(--wp--custom--graisse--forte);
+	color: var(--wp--preset--color--texte);
+	background-color: var(--wp--preset--color--succes-douce);
+	border: var(--wp--custom--bordure--fine) solid transparent;
+	border-radius: var(--wp--custom--rayon--rond);
+	cursor: pointer;
+	transition: background-color var(--wp--custom--transition--rapide);
+}
+
+.eco-filtre:hover {
+	border-color: var(--wp--preset--color--texte);
+}
+
+.eco-filtre[aria-pressed="true"] {
+	color: var(--wp--preset--color--surface);
+	background-color: var(--wp--preset--color--texte);
+}
+
+.eco-filtre:focus-visible {
+	outline: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--texte);
+	outline-offset: var(--wp--custom--focus--decalage);
+}

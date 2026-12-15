@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Composant : diagnostic en 4 questions (.eco-diagnostic)
+   Barre de progression en segments, choix en cartes, écran de chargement.
+   Sans JavaScript, les 4 questions s'affichent à la suite.
+   ========================================================================== */
+
+.eco-diagnostic {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--l);
+}
+
+.eco-diagnostic > * {
+	margin: 0;
+}
+
+.eco-progression__segments {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	gap: var(--wp--preset--spacing--xs);
+}
+
+.eco-progression__segment {
+	block-size: var(--wp--custom--progression--hauteur);
+	background-color: var(--wp--preset--color--bordure);
+	border-radius: var(--wp--custom--rayon--rond);
+}
+
+.eco-progression__segment.is-fait {
+	background-color: var(--wp--preset--color--principale);
+}
+
+.eco-question {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-inline-size: 0;
+}
+
+.eco-question__titre {
+	padding: 0;
+	margin-block-end: var(--wp--preset--spacing--m);
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: var(--wp--preset--font-size--titre-secondaire);
+	font-weight: var(--wp--custom--graisse--titres);
+	line-height: var(--wp--custom--interligne--titres);
+}
+
+.eco-question__numero {
+	display: block;
+	margin-block-end: var(--wp--preset--spacing--s);
+	font-family: var(--wp--preset--font-family--texte);
+	font-size: var(--wp--preset--font-size--legende);
+	font-weight: var(--wp--custom--graisse--normale);
+	color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-choix {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--s);
+}
+
+.eco-choix__option {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--s);
+	padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--m);
+	font-weight: var(--wp--custom--graisse--forte);
+	background-color: var(--wp--preset--color--surface);
+	border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--bordure);
+	border-radius: var(--wp--custom--rayon--m);
+	cursor: pointer;
+	transition: border-color var(--wp--custom--transition--rapide), background-color var(--wp--custom--transition--rapide);
+}
+
+.eco-choix__option input {
+	inline-size: var(--wp--custom--radio--taille);
+	block-size: var(--wp--custom--radio--taille);
+	margin: 0;
+	accent-color: var(--wp--preset--color--succes);
+}
+
+.eco-choix__option:hover {
+	border-color: var(--wp--preset--color--principale);
+}
+
+.eco-choix__option:has(input:checked) {
+	background-color: var(--wp--preset--color--succes-douce);
+	border-color: var(--wp--preset--color--succes);
+}
+
+.eco-choix__option:has(input:focus-visible) {
+	outline: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--texte);
+	outline-offset: var(--wp--custom--focus--decalage);
+}
+
+.eco-question.is-invalide .eco-choix__option {
+	border-color: var(--wp--preset--color--principale);
+}
+
+.eco-erreur {
+	display: block;
+	margin: var(--wp--preset--spacing--xs) 0 0;
+	font-size: var(--wp--preset--font-size--legende);
+	font-weight: var(--wp--custom--graisse--forte);
+	color: var(--wp--preset--color--texte);
+}
+
+.eco-erreur:empty {
+	display: none;
+}
+
+.eco-erreur:not(:empty)::before {
+	content: "⚠ ";
+	color: var(--wp--preset--color--principale);
+}
+
+/* Écran « On prépare tes 3 défis… » */
+.eco-chargement {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--wp--preset--spacing--s);
+	text-align: center;
+}
+
+.eco-chargement > * {
+	margin: 0;
+}
+
+.eco-chargement__titre {
+	font-size: var(--wp--preset--font-size--titre-secondaire);
+}
+
+.eco-chargement .eco-jauge {
+	inline-size: 100%;
+	max-inline-size: var(--wp--custom--colonne--etroite);
+	text-align: start;
+}
+
+.eco-chargement__icone {
+	animation: eco-pulsation 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes eco-pulsation {
+	to { transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.eco-chargement__icone {
+		animation: none;
+	}
+
+	.eco-choix__option {
+		transition: none;
+	}
+}

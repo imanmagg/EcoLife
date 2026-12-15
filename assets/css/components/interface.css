@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Composants d'interface partagés par les pages
+   (.eco-note, .eco-lien-retour, .eco-pastille, boutons secondaires et larges,
+   .eco-grille--3, .eco-etat-vide, .screen-reader-text)
+   Toutes les valeurs viennent de theme.json.
+   ========================================================================== */
+
+/* Texte masqué à l'écran mais lu par les lecteurs d'écran */
+.screen-reader-text {
+	position: absolute !important;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Petit texte d'information (chargement, version simulée…) */
+.eco-note,
+.eco-etiquette {
+	font-size: var(--wp--preset--font-size--legende);
+	color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-etiquette {
+	font-weight: var(--wp--custom--graisse--forte);
+}
+
+/* Lien retour avec flèche (bouton ou lien) */
+.eco-lien-retour {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--xs);
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-weight: var(--wp--custom--graisse--forte);
+	color: var(--wp--preset--color--texte);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.eco-lien-retour::before {
+	content: "";
+	inline-size: var(--wp--custom--icone--lien);
+	block-size: var(--wp--custom--icone--lien);
+	background: currentColor;
+	mask: url("../../img/icone-retour.svg") center / contain no-repeat;
+}
+
+.eco-lien-retour:hover {
+	text-decoration: underline;
+}
+
+/* Pastille (thème d'un défi, badge) */
+.eco-pastille {
+	display: inline-block;
+	margin: 0;
+	padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--s);
+	font-size: var(--wp--preset--font-size--legende);
+	font-weight: var(--wp--custom--graisse--forte);
+	background-color: var(--wp--preset--color--succes-douce);
+	border-radius: var(--wp--custom--rayon--rond);
+}
+
+/* Titre de section (h2 des pages dynamiques) */
+.eco-titre-section {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--titre-secondaire);
+}
+
+/* Boutons : large (pleine largeur) et secondaire (contour) */
+.eco-bouton-large {
+	box-sizing: border-box;
+	inline-size: 100%;
+	justify-content: center;
+	text-align: center;
+}
+
+.eco-bouton-secondaire {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--l);
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: var(--wp--preset--font-size--texte);
+	font-weight: var(--wp--custom--graisse--titres);
+	color: var(--wp--preset--color--texte);
+	background-color: transparent;
+	border: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--texte);
+	border-radius: var(--wp--custom--rayon--rond);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--wp--custom--transition--rapide);
+}
+
+.eco-bouton-secondaire:hover {
+	background-color: var(--wp--preset--color--succes-douce);
+}
+
+.wp-element-button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Focus clavier visible sur tous les contrôles des pages */
+.eco-page :is(a, button, input, summary):focus-visible,
+.eco-modale :is(a, button):focus-visible {
+	outline: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--texte);
+	outline-offset: var(--wp--custom--focus--decalage);
+}
+
+.eco-boutons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--s);
+}
+
+.eco-boutons--colonne {
+	flex-direction: column;
+}
+
+.eco-boutons--bilan > * {
+	inline-size: min(100%, var(--wp--custom--colonne--etroite));
+}
+
+/* Bandeau généré par le script (Ma semaine) : icône et texte sur une ligne */
+.eco-bandeau {
+	display: flex;
+}
+
+/* Grille de cartes générée : 1 colonne en mobile, 3 dès 64em */
+.eco-grille--3 {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--wp--custom--colonne--etroite)), 1fr));
+	gap: var(--wp--preset--spacing--m);
+}
+
+/* Bouton « J'ai réussi » dans une carte : au-dessus du lien étiré */
+.eco-card__action {
+	position: relative;
+	z-index: 1;
+	align-self: flex-start;
+	padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--s);
+	font: inherit;
+	font-size: var(--wp--preset--font-size--legende);
+	font-weight: var(--wp--custom--graisse--forte);
+	color: var(--wp--preset--color--succes);
+	background-color: var(--wp--preset--color--surface);
+	border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--succes);
+	border-radius: var(--wp--custom--rayon--rond);
+	cursor: pointer;
+}
+
+.eco-card__action:hover {
+	background-color: var(--wp--preset--color--succes-douce);
+}
+
+/* État vide (Ma semaine avant le diagnostic, bilan sans semaine) */
+.eco-etat-vide {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--wp--preset--spacing--s);
+	max-inline-size: var(--wp--custom--colonne--moyenne);
+	margin-inline: auto;
+	padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l);
+	text-align: center;
+	background-color: var(--wp--preset--color--surface);
+	border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--bordure);
+	border-radius: var(--wp--custom--rayon--l);
+}
+
+.eco-etat-vide > * {
+	margin: 0;
+}
+
+.eco-etat-vide__icone {
+	display: grid;
+	place-items: center;
+	inline-size: var(--wp--custom--icone--taille);
+	block-size: var(--wp--custom--icone--taille);
+	background-color: var(--wp--preset--color--succes-douce);
+	border-radius: var(--wp--custom--rayon--m);
+}
+
+/* Message d'erreur (chargement impossible…) */
+.eco-alerte {
+	padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--m);
+	background-color: var(--wp--preset--color--principale-douce);
+	border-radius: var(--wp--custom--rayon--m);
+}
+
+/* L'attribut hidden l'emporte toujours sur les « display » des composants */
+[hidden] {
+	display: none !important;
+}

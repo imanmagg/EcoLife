@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Composant : formulaire (.eco-formulaire, .eco-champ)
+   Un label au-dessus de chaque champ, une aide, un message d'erreur.
+   ========================================================================== */
+
+.eco-formulaire {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--m);
+}
+
+.eco-formulaire > * {
+	margin: 0;
+}
+
+.eco-champ {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--xs);
+}
+
+.eco-champ label {
+	font-weight: var(--wp--custom--graisse--forte);
+}
+
+.eco-champ input {
+	padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--m);
+	font: inherit;
+	color: var(--wp--preset--color--texte);
+	background-color: var(--wp--preset--color--surface);
+	border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--texte-discret);
+	border-radius: var(--wp--custom--rayon--m);
+}
+
+.eco-champ input[aria-invalid="true"] {
+	border: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--principale);
+}
+
+.eco-champ__aide {
+	font-size: var(--wp--preset--font-size--legende);
+	color: var(--wp--preset--color--texte-discret);
+}

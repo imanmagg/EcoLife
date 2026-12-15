@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Composant : fenêtre « Partager mon résultat » (<dialog class="eco-modale">)
+   La balise native gère le focus et la touche Échap.
+   ========================================================================== */
+
+.eco-modale {
+	inline-size: min(100% - 2 * var(--wp--preset--spacing--m), var(--wp--custom--colonne--moyenne));
+	padding: var(--wp--preset--spacing--l);
+	color: var(--wp--preset--color--texte);
+	background-color: var(--wp--preset--color--surface);
+	border: 0;
+	border-radius: var(--wp--custom--rayon--l);
+	box-shadow: var(--wp--preset--shadow--survol);
+}
+
+.eco-modale::backdrop {
+	background-color: color-mix(in srgb, var(--wp--preset--color--texte) var(--wp--custom--voile--opacite), transparent);
+}
+
+.eco-modale > * + * {
+	margin-block-start: var(--wp--preset--spacing--m);
+}
+
+.eco-modale__haut {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--s);
+}
+
+.eco-modale__fermer {
+	display: grid;
+	place-items: center;
+	inline-size: var(--wp--custom--cible--min);
+	block-size: var(--wp--custom--cible--min);
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: var(--wp--custom--rayon--rond);
+	cursor: pointer;
+}
+
+.eco-modale__fermer:hover {
+	background-color: var(--wp--preset--color--succes-douce);
+}

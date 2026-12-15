@@ -116,10 +116,27 @@
 			"icone": {
 				"taille": "3rem",
 				"symbole": "1.5rem",
-				"lien": "1.5rem"
+				"lien": "1.5rem",
+				"grand": "6rem"
 			},
 			"jauge": {
 				"hauteur": "0.625rem"
+			},
+			"progression": {
+				"hauteur": "0.375rem"
+			},
+			"cible": {
+				"min": "2.75rem"
+			},
+			"radio": {
+				"taille": "1.125rem"
+			},
+			"colonne": {
+				"etroite": "24rem",
+				"moyenne": "30rem"
+			},
+			"voile": {
+				"opacite": "60%"
 			},
 			"interligne": {
 				"titres": "1.25",
