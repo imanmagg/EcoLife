@@ -1,0 +1,101 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"><title>Deux jeunes adultes dans un parc en ville : l'une remplit sa gourde, l'autre arrive à vélo</title>
+<!-- Fond -->
+<rect width="640" height="480" rx="28" fill="#E6F4EB"/>
+<!-- Soleil -->
+<circle cx="520" cy="96" r="44" fill="#FF7A45"/>
+<circle cx="520" cy="96" r="62" stroke="#FF7A45" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
+<!-- Nuage -->
+<path d="M150 104c0-14 12-25 26-25 8 0 15 4 20 9 4-3 9-5 14-5 13 0 23 10 23 22H150Z" fill="#fff"/>
+<!-- Ville au loin -->
+<g fill="#C9E6D3">
+<rect x="56" y="200" width="60" height="120" rx="6"/>
+<rect x="126" y="164" width="48" height="156" rx="6"/>
+<rect x="184" y="214" width="70" height="106" rx="6"/>
+<rect x="384" y="186" width="56" height="134" rx="6"/>
+<rect x="450" y="222" width="72" height="98" rx="6"/>
+<rect x="532" y="196" width="50" height="124" rx="6"/>
+</g>
+<g fill="#E6F4EB">
+<rect x="70" y="218" width="12" height="14" rx="2"/><rect x="92" y="218" width="12" height="14" rx="2"/><rect x="70" y="244" width="12" height="14" rx="2"/><rect x="92" y="244" width="12" height="14" rx="2"/>
+<rect x="138" y="182" width="10" height="14" rx="2"/><rect x="154" y="182" width="10" height="14" rx="2"/><rect x="138" y="208" width="10" height="14" rx="2"/><rect x="154" y="208" width="10" height="14" rx="2"/>
+<rect x="396" y="204" width="12" height="14" rx="2"/><rect x="418" y="204" width="12" height="14" rx="2"/><rect x="396" y="230" width="12" height="14" rx="2"/><rect x="418" y="230" width="12" height="14" rx="2"/>
+<rect x="544" y="214" width="10" height="14" rx="2"/><rect x="562" y="214" width="10" height="14" rx="2"/>
+</g>
+<!-- Colline et sol -->
+<path d="M0 330c90-40 190-46 300-26s220 20 340-12v160a28 28 0 0 1-28 28H28A28 28 0 0 1 0 452V330Z" fill="#178048"/>
+<path d="M0 372c120-26 250-24 380-6s190 10 260-8v94a28 28 0 0 1-28 28H28A28 28 0 0 1 0 452v-80Z" fill="#1E9455"/>
+<!-- Chemin -->
+<path d="M248 480c18-40 60-72 120-92s140-20 190-18l20 14c-60 2-130 6-180 24s-82 42-96 72H248Z" fill="#FFE9DF"/>
+<!-- Arbre -->
+<rect x="586" y="250" width="14" height="80" rx="7" fill="#123B2C"/>
+<circle cx="593" cy="236" r="38" fill="#178048"/>
+<circle cx="572" cy="256" r="24" fill="#1E9455"/>
+<!-- Petites fleurs -->
+<g>
+<circle cx="70" cy="398" r="7" fill="#FF7A45"/><circle cx="70" cy="398" r="3" fill="#FFE9DF"/>
+<circle cx="98" cy="414" r="6" fill="#FFE9DF"/><circle cx="98" cy="414" r="2.5" fill="#FF7A45"/>
+<circle cx="560" cy="430" r="7" fill="#FF7A45"/><circle cx="560" cy="430" r="3" fill="#FFE9DF"/>
+<circle cx="590" cy="446" r="6" fill="#FFE9DF"/><circle cx="590" cy="446" r="2.5" fill="#FF7A45"/>
+</g>
+
+<!-- Fontaine à eau -->
+<rect x="80" y="300" width="18" height="80" rx="5" fill="#123B2C"/>
+<rect x="74" y="374" width="30" height="8" rx="4" fill="#123B2C"/>
+<path d="M89 304h24a6 6 0 0 1 6 6v6" stroke="#123B2C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119 324v6M119 336v4" stroke="#5EC8F2" stroke-width="4" stroke-linecap="round"/>
+<!-- Personnage 1 : remplit sa gourde -->
+<g>
+<!-- jambes -->
+<rect x="150" y="372" width="16" height="58" rx="8" fill="#123B2C"/>
+<rect x="172" y="372" width="16" height="58" rx="8" fill="#123B2C"/>
+<ellipse cx="156" cy="432" rx="14" ry="7" fill="#123B2C"/>
+<ellipse cx="184" cy="432" rx="14" ry="7" fill="#123B2C"/>
+<!-- corps -->
+<path d="M140 332c0-20 14-34 30-34s30 14 30 34v48h-60v-48Z" fill="#FF7A45"/>
+<!-- bras tendu vers la fontaine -->
+<path d="M148 326c-8 10-14 20-20 34" stroke="#C98B62" stroke-width="12" stroke-linecap="round"/>
+<!-- gourde -->
+<rect x="111" y="346" width="16" height="30" rx="6" fill="#fff" stroke="#123B2C" stroke-width="3"/>
+<rect x="114" y="342" width="10" height="6" rx="2" fill="#123B2C"/>
+<!-- autre bras -->
+<path d="M196 330c6 14 8 26 6 38" stroke="#C98B62" stroke-width="12" stroke-linecap="round"/>
+<!-- tête -->
+<circle cx="170" cy="272" r="26" fill="#C98B62"/>
+<path d="M144 270c0-20 12-32 28-32 18 0 28 14 26 30-6-10-18-14-30-12-8 2-16 8-24 14Z" fill="#123B2C"/>
+<circle cx="196" cy="258" r="10" fill="#123B2C"/>
+<circle cx="162" cy="276" r="3" fill="#123B2C"/>
+<circle cx="180" cy="276" r="3" fill="#123B2C"/>
+<path d="M162 287c5 5 13 5 18 0" stroke="#123B2C" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<!-- Personnage 2 : à vélo -->
+<g>
+<!-- roues -->
+<circle cx="352" cy="410" r="38" stroke="#123B2C" stroke-width="7"/>
+<circle cx="476" cy="410" r="38" stroke="#123B2C" stroke-width="7"/>
+<circle cx="352" cy="410" r="5" fill="#123B2C"/>
+<circle cx="476" cy="410" r="5" fill="#123B2C"/>
+<!-- cadre -->
+<path d="M352 410l44-62h62l18 62M396 348l18 62 62-62M414 410h-62" stroke="#FF7A45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454 348l-6-22h20" stroke="#123B2C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384 340h26" stroke="#123B2C" stroke-width="8" stroke-linecap="round"/>
+<!-- jambes -->
+<path d="M400 336l22 30-8 44" stroke="#123B2C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 336l-4 40 14 34" stroke="#0E2F23" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- corps -->
+<path d="M388 290c4-20 22-30 40-24 14 5 20 18 16 32l-12 42h-48l4-50Z" fill="#178048"/>
+<!-- bras vers le guidon -->
+<path d="M430 290c12 10 22 22 30 36" stroke="#8A5A3C" stroke-width="12" stroke-linecap="round"/>
+<!-- tête -->
+<circle cx="430" cy="244" r="25" fill="#8A5A3C"/>
+<path d="M404 244c-2-20 12-34 28-34 16 0 26 12 25 26-10-8-22-10-34-6-8 3-14 8-19 14Z" fill="#123B2C"/>
+<!-- casque -->
+<path d="M404 238c0-18 12-32 28-32s28 12 28 30H404Z" fill="#FF7A45"/>
+<circle cx="440" cy="248" r="3" fill="#123B2C"/>
+<path d="M434 258c4 4 10 4 14-1" stroke="#123B2C" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<!-- Petite plante en pot (premier plan) -->
+<path d="M262 442h40l-6 30h-28l-6-30Z" fill="#FF7A45"/>
+<path d="M282 442c0-18-6-30-18-36 14 0 22 10 18 36Zm0 0c0-20 8-32 20-38-2 16-8 28-20 38Z" fill="#1E9455" stroke="#123B2C" stroke-width="2"/>
+</svg>
