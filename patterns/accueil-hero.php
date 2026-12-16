@@ -29,7 +29,7 @@
 
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"eco-hero__image"} -->
-<figure class="wp-block-image size-full eco-hero__image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/illustration-douche.svg' ) ); ?>" alt="Illustration : une douche dont l'eau coule à côté d'un minuteur réglé sur 5 minutes"/></figure>
+<figure class="wp-block-image size-full eco-hero__image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/illustration-accueil.svg' ) ); ?>" alt="Illustration : dans un parc en ville, une jeune femme remplit sa gourde à une fontaine pendant qu'un jeune homme arrive à vélo"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
