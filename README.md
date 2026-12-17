@@ -108,4 +108,5 @@ Les pages sont créées automatiquement à l'activation du thème (ou à la prem
 
 - `data/defis.json` : le catalogue des défis, lu par `assets/js/main.js` (adresse fournie par l'objet `ECO`, écrit dans `functions.php`). Chaque chargement prévoit 4 états : chargement, affiché, vide, erreur. Le champ `precaution` d'un défi affiche un avertissement fixe, écrit par le site (jamais par l'IA), sur la carte de Ma semaine et sur la fiche du défi.
 - La semaine de la personne (défis, défis réussis, réponses) et son prénom restent **dans son navigateur** (`localStorage`). Aucun e-mail ni mot de passe n'est enregistré.
-- **À faire** : la règle qui choisit les 3 défis à partir des 4 réponses est provisoire (`choisirDefis()` dans `main.js`). Elle sera remplacée par la règle du plan B de la feuille 1 (cours Déploiement IA). Les gains et les sources des défis sont ceux des maquettes : à vérifier (`etat_source`).
+- **Choix des 3 défis sans IA** (`choisirDefis()` dans `main.js`) : un défi par thème où l'habitude est la plus forte (« souvent », puis « parfois »), puis un 2e défi de ces thèmes, puis des défis « Facile » d'autres thèmes, jusqu'à 3. C'est la règle du plan B de la feuille 1 (cours Déploiement IA).
+- **À faire** : vérifier les sources et calculer les gains des défis « à compléter » (`etat_source`, `gain_euros` à `null` = « Gain à calculer »).
