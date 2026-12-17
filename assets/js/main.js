@@ -164,7 +164,15 @@
 				el('figure', { classe: 'eco-card__icone' }, el('img', { src: image(defi.icone), alt: '', width: 24, height: 24 })),
 				el('div', { classe: 'eco-card__textes' }, titre, el('p', { classe: 'eco-card__meta', texte: meta.filter(Boolean).join(' · ') })),
 				el('p', { classe: 'eco-card__badge', texte: reussi ? 'Réussi' : '+ ' + euros(defi.gain_euros) })),
+			defi.precaution && options.precaution !== false ? avertissement(defi.precaution, true) : null,
 			options.action || null);
+	}
+
+	// Avertissement fixe, écrit par le site à partir du champ « precaution »
+	// de la fiche (jamais par l'IA).
+	function avertissement(texte, court) {
+		return el('p', { classe: 'eco-precaution' + (court ? ' eco-precaution--court' : '') },
+			el('strong', { texte: '⚠ Précaution : ' }), texte);
 	}
 
 	// Les 3 jauges : économisé, eau, CO₂ (progress natif + aria-label).
@@ -390,7 +398,7 @@
 		function afficher(filtre) {
 			const liste = donnees.defis.filter((d) => filtre === 'tous' || d.theme === filtre || (filtre === 'facile' && d.niveau === 'Facile'));
 			zone.replaceChildren(...(liste.length
-				? liste.map((d) => carteDefi(d, donnees, { niveau: 2, duree: false }))
+				? liste.map((d) => carteDefi(d, donnees, { niveau: 2, duree: false, precaution: false }))
 				: [el('p', { classe: 'eco-note', texte: 'Aucun défi pour ce filtre pour le moment.' })]));
 			compteur.textContent = liste.length + (liste.length > 1 ? ' défis affichés' : ' défi affiché');
 		}
@@ -461,15 +469,17 @@
 			}
 
 			const source = 'Source : ' + defi.source + (defi.etat_source && defi.etat_source !== 'vérifiée' ? ' (' + defi.etat_source + ')' : '');
-			texte.replaceChildren(
+			texte.replaceChildren(...[
 				el('p', { classe: 'eco-pastille', texte: donnees.themes[defi.theme] || defi.theme }),
 				titre,
 				el('p', { classe: 'eco-fiche__gain', texte: euros(defi.gain_euros) }),
 				el('p', { classe: 'eco-note', texte: impacts.join(' · ') }),
 				el('h2', { classe: 'eco-titre-section', texte: 'Comment faire' }),
 				el('ol', { classe: 'eco-fiche__etapes' }, defi.etapes.map((etape) => el('li', { texte: etape }))),
+				defi.precaution ? avertissement(defi.precaution) : null,
 				el('p', { classe: 'eco-note', texte: source }),
-				action);
+				action,
+			].filter(Boolean));
 		}
 
 		const lancer = () => chargerDefis().then(afficher).catch(() => erreurChargement(texte, lancer));
