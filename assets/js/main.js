@@ -11,10 +11,9 @@
      passe n'est enregistré.
 
    Règle du choix des 3 défis (diagnostic)
-   - PROVISOIRE : le site propose les défis de « semaine_par_defaut »
-     (data/defis.json). La vraie règle, calculée à partir des 4 réponses,
-     est celle du plan B de la feuille 1 (cours Déploiement IA) : à reporter
-     dans la fonction choisirDefis().
+   - Version sans IA : la règle du plan B de la feuille 1 (cours Déploiement
+     IA), dans la fonction choisirDefis(). L'IA (séance 7) choisira parmi les
+     mêmes fiches ; cette règle restera le plan B si elle ne répond pas.
    ========================================================================== */
 
 (() => {
@@ -84,6 +83,8 @@
 	const euros = (n) => n.toLocaleString('fr-BE', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
 	const litres = (n) => n.toLocaleString('fr-BE') + ' L';
 	const kilos = (n) => n.toLocaleString('fr-BE', { maximumFractionDigits: 1 }) + ' kg';
+	// Gain affiché d'un défi : « + 6,40 € », ou « Gain à calculer » si la fiche n'a pas encore de chiffre.
+	const gain = (defi) => (typeof defi.gain_euros === 'number' ? '+ ' + euros(defi.gain_euros) : 'Gain à calculer');
 	const somme = (liste, champ) => liste.reduce((total, d) => total + (Number(d[champ]) || 0), 0);
 	const aujourdhui = () => new Date().toISOString().slice(0, 10);
 	const minuscule = (texte) => texte.charAt(0).toLowerCase() + texte.slice(1);
@@ -163,7 +164,7 @@
 			el('div', { classe: 'eco-card__ligne' },
 				el('figure', { classe: 'eco-card__icone' }, el('img', { src: image(defi.icone), alt: '', width: 24, height: 24 })),
 				el('div', { classe: 'eco-card__textes' }, titre, el('p', { classe: 'eco-card__meta', texte: meta.filter(Boolean).join(' · ') })),
-				el('p', { classe: 'eco-card__badge', texte: reussi ? 'Réussi' : '+ ' + euros(defi.gain_euros) })),
+				el('p', { classe: 'eco-card__badge', texte: reussi ? 'Réussi' : gain(defi) })),
 			defi.precaution && options.precaution !== false ? avertissement(defi.precaution, true) : null,
 			options.action || null);
 	}
@@ -230,9 +231,34 @@
 	/* Je commence : le diagnostic, une question par écran                  */
 	/* ------------------------------------------------------------------ */
 
-	// PROVISOIRE : à remplacer par la règle du plan B (feuille 1).
+	// Règle du plan B (feuille 1) : un défi par thème où l'habitude est la plus
+	// forte (« souvent », puis « parfois »), dans l'ordre des questions ; s'il en
+	// manque, un 2e défi de ces thèmes, puis des défis « Facile » des autres
+	// thèmes, jusqu'à 3. Les fiches sans gain calculé passent en dernier.
+	const THEME_DE_LA_QUESTION = { voiture: 'transport', douche: 'eau', bouteilles: 'dechets', livraison: 'alimentation' };
+	const POIDS = { souvent: 2, parfois: 1, jamais: 0 };
+
 	function choisirDefis(reponses, donnees) {
-		return donnees.semaine_par_defaut.filter((id) => donnees.defis.some((d) => d.id === id)).slice(0, NB_DEFIS);
+		const avecGain = (d) => (typeof d.gain_euros === 'number' ? 0 : 1);
+		const fiches = donnees.defis.slice().sort((a, b) => avecGain(a) - avecGain(b));
+		const themes = Object.keys(THEME_DE_LA_QUESTION)
+			.map((question, ordre) => ({ theme: THEME_DE_LA_QUESTION[question], poids: POIDS[reponses[question]] || 0, ordre }))
+			.filter((t) => t.poids > 0)
+			.sort((a, b) => b.poids - a.poids || a.ordre - b.ordre)
+			.map((t) => t.theme);
+		const choisis = [];
+		const prendre = (filtre) => {
+			const defi = fiches.find((d) => !choisis.includes(d.id) && filtre(d));
+			if (defi && choisis.length < NB_DEFIS) choisis.push(defi.id);
+		};
+		themes.forEach((theme) => prendre((d) => d.theme === theme));
+		themes.forEach((theme) => prendre((d) => d.theme === theme));
+		while (choisis.length < NB_DEFIS && fiches.some((d) => !choisis.includes(d.id))) {
+			const avant = choisis.length;
+			prendre((d) => d.niveau === 'Facile' && !themes.includes(d.theme));
+			if (choisis.length === avant) prendre(() => true);
+		}
+		return choisis;
 	}
 
 	function diagnostic() {
@@ -347,7 +373,7 @@
 					action.addEventListener('click', () => {
 						semaine.reussis.push(defi.id);
 						enregistrerSemaine(semaine);
-						const bravo = 'Bravo' + (profil ? ' ' + profil.prenom : '') + ', défi « ' + minuscule(defi.titre) + ' » réussi : + ' + euros(defi.gain_euros) + ' !';
+						const bravo = 'Bravo' + (profil ? ' ' + profil.prenom : '') + ', défi « ' + minuscule(defi.titre) + ' » réussi' + (typeof defi.gain_euros === 'number' ? ' : + ' + euros(defi.gain_euros) : '') + ' !';
 						afficher(donnees, bravo);
 					});
 				}
@@ -447,7 +473,7 @@
 				? el('img', { src: image(defi.illustration), alt: defi.illustration_alt || '' })
 				: el('img', { classe: 'eco-fiche__symbole', src: image(defi.icone), alt: '' }));
 
-			const impacts = ['économisés cette semaine'];
+			const impacts = typeof defi.gain_euros === 'number' ? ['économisés cette semaine'] : ['estimation en cours'];
 			if (defi.eau_litres > 0) impacts.push('−' + litres(defi.eau_litres) + " d'eau");
 			if (defi.co2_kg > 0) impacts.push('−' + kilos(defi.co2_kg) + ' de CO₂');
 
@@ -472,7 +498,7 @@
 			texte.replaceChildren(...[
 				el('p', { classe: 'eco-pastille', texte: donnees.themes[defi.theme] || defi.theme }),
 				titre,
-				el('p', { classe: 'eco-fiche__gain', texte: euros(defi.gain_euros) }),
+				el('p', { classe: 'eco-fiche__gain', texte: typeof defi.gain_euros === 'number' ? euros(defi.gain_euros) : 'Gain à calculer' }),
 				el('p', { classe: 'eco-note', texte: impacts.join(' · ') }),
 				el('h2', { classe: 'eco-titre-section', texte: 'Comment faire' }),
 				el('ol', { classe: 'eco-fiche__etapes' }, defi.etapes.map((etape) => el('li', { texte: etape }))),
@@ -527,7 +553,7 @@
 				actuelTexte.replaceChildren('Tous tes défis sont réussis : bravo ! ', el('a', { href: adresse('/mon-bilan/'), texte: 'Voir mon bilan' }), '.');
 				return;
 			}
-			actuelTexte.textContent = 'Défi actuel : ' + minuscule(actuel.titre) + ' (+ ' + euros(actuel.gain_euros) + ')';
+			actuelTexte.textContent = 'Défi actuel : ' + minuscule(actuel.titre) + ' (' + gain(actuel) + ')';
 
 			const question = form.querySelector('.eco-question');
 			const erreur = form.querySelector('.eco-erreur');
@@ -558,7 +584,7 @@
 					prendre.onclick = () => {
 						semaine.defis = semaine.defis.map((id) => (id === actuel.id ? propose.id : id));
 						enregistrerSemaine(semaine);
-						poserMessage('Défi remplacé ! ' + (propose.gain_euros === actuel.gain_euros ? 'Même gain' : 'Nouveau gain') + ' : + ' + euros(propose.gain_euros) + '.');
+						poserMessage('Défi remplacé ! ' + (propose.gain_euros === actuel.gain_euros ? 'Même gain' : 'Nouveau gain') + ' : ' + gain(propose) + '.');
 						window.location.href = adresse('/ma-semaine/');
 					};
 				}
