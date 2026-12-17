@@ -1,7 +1,7 @@
 {
   "projet": "ecolife",
   "version": "2026-12-11",
-  "note": "Défis repris des maquettes Figma. Les gains, litres et kg de CO2 sont ceux des maquettes : à vérifier avec une source avant la mise en ligne (champ « etat_source »).",
+  "note": "Défis repris des maquettes Figma. Les gains, litres et kg de CO2 sont ceux des maquettes : à vérifier avec une source avant la mise en ligne (champ « etat_source »). Le champ « precaution » déclenche un avertissement fixe, écrit par le site (jamais par l'IA).",
   "themes": {
     "eau": "Eau",
     "transport": "Transport",
@@ -25,6 +25,7 @@
         "Règle un minuteur de 5 minutes sur ton téléphone.",
         "Coupe l'eau pendant que tu te savonnes."
       ],
+      "precaution": "",
       "source": "ADEME — une minute de douche = environ 12 L d'eau chaude.",
       "etat_source": "à vérifier",
       "actif": true
@@ -43,6 +44,7 @@
         "Choisis deux trajets courts de ta semaine que tu fais d'habitude en voiture.",
         "Prépare ton vélo la veille : pneus gonflés, éclairage, antivol."
       ],
+      "precaution": "Porte un casque et allume ton éclairage dès qu'il fait sombre.",
       "source": "À compléter.",
       "etat_source": "à compléter",
       "actif": true
@@ -61,6 +63,7 @@
         "Remplis une gourde au robinet avant de sortir.",
         "Garde-la dans ton sac toute la semaine."
       ],
+      "precaution": "",
       "source": "À compléter.",
       "etat_source": "à compléter",
       "actif": true
@@ -79,6 +82,7 @@
         "Choisis un jour de la semaine pour ton repas sans viande.",
         "Prépare la liste de courses la veille."
       ],
+      "precaution": "",
       "source": "À compléter.",
       "etat_source": "à compléter",
       "actif": true
@@ -97,6 +101,7 @@
         "Remplace un trajet en voiture par le tram.",
         "Prépare un repas maison au lieu d'un plat à emporter."
       ],
+      "precaution": "",
       "source": "À compléter.",
       "etat_source": "à compléter",
       "actif": true
@@ -112,13 +117,18 @@
       "co2_kg": 0,
       "icone": "icone-goutte.svg",
       "etapes": [
-        "Demande d'abord l'accord de ton propriétaire ou de tes colocataires.",
+        "Repère où se trouve la minuterie ou l'interrupteur du chauffe-eau.",
         "Programme ou coupe le chauffe-eau avant d'aller dormir."
       ],
+      "precaution": "Demande d'abord l'accord de ton propriétaire ou de tes colocataires : ne touche pas toi-même à l'installation électrique.",
       "source": "À compléter.",
       "etat_source": "à compléter",
       "actif": true
     }
   ],
-  "semaine_par_defaut": ["douche", "velo", "repas"]
+  "semaine_par_defaut": [
+    "douche",
+    "velo",
+    "repas"
+  ]
 }

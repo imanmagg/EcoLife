@@ -196,3 +196,16 @@
 [hidden] {
 	display: none !important;
 }
+
+/* Avertissement fixe d'un défi (champ « precaution » de data/defis.json) */
+.eco-precaution {
+	margin: 0;
+	padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--m);
+	background-color: var(--wp--preset--color--principale-douce);
+	border-inline-start: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--principale);
+	border-radius: var(--wp--custom--rayon--s);
+}
+
+.eco-precaution--court {
+	font-size: var(--wp--preset--font-size--legende);
+}
